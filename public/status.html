@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+<title>Status Tracking</title>
+<style>
+body {
+    font-family: Arial;
+    background: #eef3f7;
+    padding: 30px;
+}
+
+.card {
+    background: white;
+    max-width: 600px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 12px;
+}
+.step {
+    margin-top: 10px;
+    padding: 10px;
+    background: #f4f4f4;
+    border-radius: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Live Rescue Tracking</h2>
+
+<p id="caseInfo"></p>
+
+<div class="step">Reported</div>
+<div class="step">Rescue Team Accepted</div>
+<div class="step">Team Dispatched</div>
+<div class="step">Under Treatment</div>
+<div class="step">Shelter/Foster Assigned</div>
+<div class="step">Recovery / Adoption</div>
+
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const id = params.get('id');
+fetch('/api/reports')
+.then(res => res.json())
+.then(data => {
+
+    const report = data.find(r => r.id == id);
+
+    document.getElementById('caseInfo').innerHTML = `
+        <strong>Animal:</strong> ${report.animal}<br>
+        <strong>Priority:</strong> ${report.priority}<br>
+        <strong>Rescue Organization:</strong> ${report.rescueOrg}<br>
+        <strong>ETA:</strong> ${report.eta}
+    `;
+});
+
+</script>
+
+</body>
+</html>

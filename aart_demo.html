@@ -1,0 +1,156 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>AART Prototype</title>
+
+        <style>
+            body {
+                font-family: "Segoe UI", sans-serif;
+                background: #eef3f7;
+                margin: 0;
+                padding: 40px;
+                display: flex;
+                justify-content: center;
+            }
+
+            .card {
+                background: white;
+                padding: 30px;
+                width: 420px;
+                border-radius: 12px;
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            }
+
+            h1 {
+                text-align: center;
+                margin-bottom: 10px;
+            }
+
+            .subtitle {
+                text-align: center;
+                color: #666;
+                margin-bottom: 25px;
+            }
+
+            input,
+            button {
+                width: 100%;
+                padding: 10px;
+                margin-top: 10px;
+                border-radius: 6px;
+                border: 1px solid #ccc;
+            }
+
+            button {
+                background: #2c7be5;
+                color: white;
+                border: none;
+                font-weight: 600;
+                cursor: pointer;
+            }
+
+            button:hover {
+                background: #1a68d1;
+            }
+
+            .preview {
+                margin-top: 10px;
+                max-width: 100%;
+                border-radius: 8px;
+            }
+
+            .status {
+                margin-top: 15px;
+                font-size: 14px;
+            }
+
+            .success {
+                color: green;
+                font-weight: 600;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="card">
+            <h1>AART</h1>
+            <p class="subtitle">Animal Aid Response Team – Rescue Report</p>
+
+            <label>Animal Type</label>
+            <input id="animal" placeholder="Dog, Cat, Bird etc" />
+
+            <label>Upload Photo</label>
+            <input type="file" id="photo" accept="image/*" />
+
+            <img id="preview" class="preview" style="display: none" />
+
+            <button onclick="getLocation()">Tag GPS Location</button>
+
+            <p id="location" class="status"></p>
+
+            <button onclick="submitReport()">Submit Rescue Report</button>
+
+            <p id="result" class="status"></p>
+        </div>
+
+        <script>
+            let latitude = "";
+            let longitude = "";
+
+            document
+                .getElementById("photo")
+                .addEventListener("change", function (event) {
+                    const file = event.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+
+                        reader.onload = function (e) {
+                            const img = document.getElementById("preview");
+                            img.src = e.target.result;
+                            img.style.display = "block";
+                        };
+
+                        reader.readAsDataURL(file);
+                    }
+                });
+
+            function getLocation() {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(
+                        function (position) {
+                            latitude = position.coords.latitude;
+                            longitude = position.coords.longitude;
+
+                            document.getElementById("location").innerHTML =
+                                "📍 Location tagged: " +
+                                latitude.toFixed(4) +
+                                ", " +
+                                longitude.toFixed(4);
+                        },
+                    );
+                } else {
+                    alert("Geolocation not supported");
+                }
+            }
+
+            function submitReport() {
+                let animal = document.getElementById("animal").value;
+
+                if (animal === "" || latitude === "") {
+                    alert("Please enter animal type and tag location.");
+
+                    return;
+                }
+
+                document.getElementById("result").innerHTML =
+                    "✅ Report submitted. Nearby vets and rescue centers have been notified.";
+
+                console.log({
+                    animal: animal,
+                    location: latitude + "," + longitude,
+                });
+            }
+        </script>
+    </body>
+</html>

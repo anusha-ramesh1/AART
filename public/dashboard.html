@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+<title>AART Dashboard</title>
+<style>
+body {
+    font-family: Arial;
+    background: #eef3f7;
+    padding: 30px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Rescue Organization Dashboard</h1>
+
+<div id="reports"></div>
+
+<script>
+fetch('/api/reports')
+.then(res => res.json())
+.then(data => {
+
+    const container = document.getElementById('reports');
+
+    data.reverse().forEach(report => {
+
+        container.innerHTML += `
+        <div class="card">
+            <h3>${report.animal}</h3>
+            <p>${report.priority}</p>
+            <p>Status: ${report.status}</p>
+            <p>ETA: ${report.eta}</p>
+            <p>Volunteer Needed: ${report.volunteer ? 'Yes' : 'No'}</p>
+        </div>
+        `;
+    });
+});
+</script>
+
+</body>
+</html>
